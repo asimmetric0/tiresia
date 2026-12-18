@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Tiresia</title>
+<meta name="claude:search" content="Un'app di astrologia gratuita in italiano: oroscopo del giorno personale, tema natale con ruota, case Placidus e aspetti, affinità di coppia e calendario del cielo, tutto calcolato dalle posizioni reali dei pianeti. Si inseriscono data, ora e luogo di nascita. Estetica massimalista: punto croce, pareti di piastrelle medievali, tartan, stelle a raggi granulose, cancelli in ferro battuto e fregi bizantini in oro, lilla, oliva e rosso sangue su terra scura e crema. Simile a un'app di oroscopi quotidiani con lettura del tema natale.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2a1b09">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Pinyon+Script&family=Uncial+Antiqua&family=Special+Elite&display=swap">
+<link rel="stylesheet" href="css/stile.css">
+</head>
+<body>
+<div id="simboli"></div>
+
+<claude-header class="testata">
+  <a class="marchio" href="#oggi" aria-label="Tiresia, vai a oggi"><span class="m1">Tiresia</span></a>
+  <nav class="schede" aria-label="Sezioni">
+    <a href="#oggi" data-v="oggi"><svg class="gl" viewBox="0 0 20 20" aria-hidden="true"><use href="#g-luna"/></svg><span>Oggi</span></a>
+    <a href="#tema" data-v="tema"><svg class="gl" viewBox="0 0 20 20" aria-hidden="true"><use href="#g-sole"/></svg><span>Tema</span></a>
+    <a href="#affinita" data-v="affinita"><svg class="gl" viewBox="0 0 20 20" aria-hidden="true"><use href="#g-venere"/></svg><span>Affinità</span></a>
+    <a href="#cielo" data-v="cielo"><svg class="gl" viewBox="0 0 20 20" aria-hidden="true"><use href="#g-giove"/></svg><span>Il cielo</span></a>
+    <a href="#profilo" data-v="profilo"><svg class="gl" viewBox="0 0 20 20" aria-hidden="true"><use href="#g-asc"/></svg><span>Profilo</span></a>
+  </nav>
+</claude-header>
+
+<p class="avviso-esempio" id="avviso-esempio" hidden>Stai guardando un tema d'esempio (Venezia, 14 marzo 1997, 7:20). <a href="#profilo">Inserisci i tuoi dati di nascita</a> per il tuo cielo.</p>
+
+<main>
+<!-- ============ OGGI ============ -->
+<section class="vista" id="v-oggi" data-vista="oggi">
+  <div class="band scuro eroe">
+    <div class="eroe-griglia">
+      <figure class="arco" id="oggi-arco" aria-label="La Luna di oggi in una finestra ricamata"></figure>
+      <div class="eroe-testo">
+        <div class="giorni">
+          <button type="button" class="tondo" id="g-prima" aria-label="Giorno precedente">‹</button>
+          <p class="data" id="oggi-data"></p>
+          <button type="button" class="tondo" id="g-dopo" aria-label="Giorno successivo">›</button>
+          <button type="button" class="pillola" id="g-oggi" hidden>Torna a oggi</button>
+        </div>
+        <p class="per" id="oggi-per"></p>
+        <h1 class="aforisma" id="oggi-aforisma"></h1>
+        <ul class="sigilli" id="oggi-sigilli"></ul>
+      </div>
+    </div>
+  </div>
+  <div class="parete" id="oggi-parete" aria-hidden="true"></div>
+  <div class="fregio" aria-hidden="true"></div>
+
+  <div class="band crema giorno">
+    <div class="giorno-griglia">
+      <div class="giorno-testo">
+        <h2 class="titolo">Il tuo giorno</h2>
+        <div id="oggi-testo" class="prosa"></div>
+      </div>
+      <div class="sino">
+        <div class="col-si"><h3 class="script">Sì</h3><ul id="oggi-si"></ul></div>
+        <div class="col-no"><h3 class="script">No</h3><ul id="oggi-no"></ul></div>
+      </div>
+      <figure class="fiore-box" id="oggi-fiore" aria-hidden="true"></figure>
+    </div>
+  </div>
+
+  <div class="fregio vite" aria-hidden="true"></div>
+  <div class="band crema2 tavolozza">
+    <h2 class="titolo">Le cinque stanze della giornata</h2>
+    <p class="sotto">Ogni campione si riempie secondo quanto i transiti di oggi toccano quella parte del tuo tema: <i>favore</i> sopra 64, <i>attrito</i> sotto 38, <i>quiete</i> nel mezzo.</p>
+    <div class="campioni" id="oggi-aree"></div>
+  </div>
+  <div class="denti" aria-hidden="true"></div>
+
+  <div class="band sangue ferro">
+    <h2 class="titolo">I transiti che ti toccano</h2>
+    <p class="sotto chiaro">Pianeti di oggi in aspetto ai punti del tuo tema natale, dal più forte. L'orbita è la distanza dall'aspetto esatto.</p>
+    <ol class="transiti" id="oggi-transiti"></ol>
+  </div>
+
+  <div class="band lilla oracolo" id="oracolo" hidden>
+    <div class="oracolo-griglia">
+      <div>
+        <h2 class="titolo">Chiedi alle stelle</h2>
+        <p>Una domanda sul tuo giorno o su ciò che stai vivendo. La risposta tiene conto del tuo tema e dei transiti reali di oggi.</p>
+      </div>
+      <form id="oracolo-form" class="oracolo-form">
+        <label for="oracolo-q">La tua domanda</label>
+        <textarea id="oracolo-q" rows="3" maxlength="400" placeholder="Per esempio: come affrontare la conversazione di domani?"></textarea>
+        <button type="submit" class="bottone" id="oracolo-vai">Interroga il cielo</button>
+        <p class="risposta" id="oracolo-r" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TEMA NATALE ============ -->
+<section class="vista" id="v-tema" data-vista="tema" hidden>
+  <div class="band scuro eroe-tema">
+    <div class="tema-griglia">
+      <figure class="ruota-box" id="tema-ruota"></figure>
+      <div class="tema-lato">
+        <p class="script grande" id="tema-nome"></p>
+        <p class="nascita" id="tema-nascita"></p>
+        <div class="tre" id="tema-tre"></div>
+      </div>
+    </div>
+  </div>
+  <div class="band zodiaco-band"><div class="zodiaco" id="tema-zodiaco" role="img" aria-label="I dodici segni a piastrelle, con i pianeti del tema"></div></div>
+  <div class="fregio cuori" aria-hidden="true"></div>
+
+  <div class="band crema">
+    <h2 class="titolo">Le tre chiavi</h2>
+    <div class="chiavi" id="tema-chiavi"></div>
+  </div>
+
+  <div class="band scuro">
+    <h2 class="titolo">Posizioni</h2>
+    <div class="scroll tabella-box"><table class="posizioni" id="tema-posizioni"></table></div>
+    <p class="nota" id="tema-sistema"></p>
+  </div>
+  <div class="fregio scozzese" aria-hidden="true"></div>
+
+  <div class="band oliva">
+    <h2 class="titolo">Equilibri</h2>
+    <div class="equilibri" id="tema-equilibri"></div>
+  </div>
+
+  <div class="band crema">
+    <h2 class="titolo">Pianeta per pianeta</h2>
+    <p class="sotto">Segno, casa, dignità, decano, moto: la lettura approfondita di ogni punto del tema.</p>
+    <div class="pianeti" id="tema-pianeti"></div>
+  </div>
+
+  <div class="band sangue ferro">
+    <h2 class="titolo">Le dodici case</h2>
+    <div class="case" id="tema-case"></div>
+  </div>
+  <div class="fregio vite" aria-hidden="true"></div>
+
+  <div class="band crema">
+    <h2 class="titolo">Aspetti</h2>
+    <div class="aspetti-griglia">
+      <div class="scroll"><table class="aspettario" id="tema-aspettario"></table></div>
+      <div class="legenda-asp" id="tema-legenda"></div>
+    </div>
+    <div class="aspetti" id="tema-aspetti"></div>
+  </div>
+</section>
+
+<!-- ============ AFFINITÀ ============ -->
+<section class="vista" id="v-affinita" data-vista="affinita" hidden>
+  <div class="band lilla eroe-aff">
+    <div class="aff-griglia">
+      <div class="aff-coppia">
+        <p class="script grande" id="aff-io"></p>
+        <figure class="rosa-box" id="aff-rosa" aria-hidden="true"></figure>
+        <p class="script grande" id="aff-altro"></p>
+      </div>
+      <div class="aff-punteggio">
+        <p class="percento" id="aff-totale"></p>
+        <p class="aff-sintesi" id="aff-sintesi"></p>
+        <div class="persone" id="aff-persone" role="list"></div>
+      </div>
+    </div>
+  </div>
+  <div class="fregio cuori" aria-hidden="true"></div>
+
+  <div class="band crema2">
+    <h2 class="titolo">Il vostro intreccio</h2>
+    <div class="campioni" id="aff-cat"></div>
+  </div>
+
+  <div class="band scuro">
+    <h2 class="titolo">Tre chiavi a confronto</h2>
+    <div class="scroll tabella-box"><table class="confronto" id="aff-confronto"></table></div>
+  </div>
+  <div class="fregio scozzese" aria-hidden="true"></div>
+
+  <div class="band sangue ferro">
+    <h2 class="titolo">I fili che vi legano</h2>
+    <ol class="transiti" id="aff-aspetti"></ol>
+  </div>
+
+  <div class="band crema">
+    <div class="aff-form-griglia">
+      <div>
+        <h2 class="titolo">Aggiungi una persona</h2>
+        <p>Amanti, amici, colleghi, una madre, un'ex. I dati restano nel tuo spazio privato.</p>
+      </div>
+      <form id="aff-form" class="modulo" autocomplete="off">
+        <div class="campo"><label for="a-nome">Nome</label><input id="a-nome" type="text" maxlength="40" required></div>
+        <div class="riga2">
+          <div class="campo"><label for="a-data">Data di nascita</label><input id="a-data" type="date" required min="1800-01-01" max="2100-12-31"></div>
+          <div class="campo"><label for="a-ora">Ora (se nota)</label><input id="a-ora" type="time"></div>
+        </div>
+        <div class="campo citta" data-prefisso="a"><label for="a-luogo">Luogo di nascita</label><input id="a-luogo" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="a-elenco" required><ul class="elenco" id="a-elenco" role="listbox" hidden></ul>
+          <input type="hidden" id="a-lat"><input type="hidden" id="a-lon"><input type="hidden" id="a-tz"></div>
+        <p class="errore" id="a-errore" role="alert"></p>
+        <button type="submit" class="bottone">Intreccia i cieli</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ IL CIELO ============ -->
+<section class="vista" id="v-cielo" data-vista="cielo" hidden>
+  <div class="band scuro eroe-cielo">
+    <div class="cielo-griglia">
+      <figure class="arco piccolo" id="cielo-luna" aria-hidden="true"></figure>
+      <div>
+        <h1 class="titolo grande">Il cielo adesso</h1>
+        <p class="nascita" id="cielo-ora"></p>
+        <div class="scroll tabella-box"><table class="posizioni" id="cielo-tab"></table></div>
+      </div>
+    </div>
+  </div>
+  <div class="fregio vite" aria-hidden="true"></div>
+
+  <div class="band crema">
+    <div class="due">
+      <div>
+        <h2 class="titolo">Moti retrogradi</h2>
+        <div id="cielo-retro" class="prosa"></div>
+      </div>
+      <div>
+        <h2 class="titolo">La Luna nei prossimi giorni</h2>
+        <ul id="cielo-lune" class="lune"></ul>
+      </div>
+    </div>
+  </div>
+  <div class="fregio cuori" aria-hidden="true"></div>
+
+  <div class="band sangue ferro">
+    <h2 class="titolo">Calendario delle sei settimane</h2>
+    <p class="sotto chiaro">Lunazioni, ingressi, stazioni ed eclissi, all'ora del tuo dispositivo.</p>
+    <ol class="calendario" id="cielo-cal"></ol>
+  </div>
+</section>
+
+<!-- ============ PROFILO ============ -->
+<section class="vista" id="v-profilo" data-vista="profilo" hidden>
+  <div class="band crema eroe-profilo">
+    <div class="profilo-griglia">
+      <figure class="damasco-box" id="profilo-damasco" aria-hidden="true"></figure>
+      <div>
+        <h1 class="titolo grande">Il tuo cielo di nascita</h1>
+        <p>Data, ora e luogo bastano per calcolare la posizione reale di ogni pianeta nel momento della tua nascita. L'ora esatta (la trovi sul certificato di nascita) serve per Ascendente e case.</p>
+        <form id="p-form" class="modulo" autocomplete="off">
+          <div class="campo"><label for="p-nome">Come ti chiami</label><input id="p-nome" type="text" maxlength="40" required></div>
+          <div class="riga2">
+            <div class="campo"><label for="p-data">Data di nascita</label><input id="p-data" type="date" required min="1800-01-01" max="2100-12-31"></div>
+            <div class="campo"><label for="p-ora">Ora di nascita</label><input id="p-ora" type="time"></div>
+          </div>
+          <label class="spunta"><input type="checkbox" id="p-ignota"> Non conosco l'ora di nascita</label>
+          <div class="campo citta" data-prefisso="p"><label for="p-luogo">Luogo di nascita</label><input id="p-luogo" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="p-elenco" required placeholder="Comincia a scrivere: Napoli, Bari, Torino…"><ul class="elenco" id="p-elenco" role="listbox" hidden></ul></div>
+          <details class="avanzate">
+            <summary>Coordinate e fuso orario</summary>
+            <div class="riga3">
+              <div class="campo"><label for="p-lat">Latitudine</label><input id="p-lat" type="number" step="0.001" min="-90" max="90"></div>
+              <div class="campo"><label for="p-lon">Longitudine</label><input id="p-lon" type="number" step="0.001" min="-180" max="180"></div>
+              <div class="campo"><label for="p-tz">Fuso orario</label><select id="p-tz"></select></div>
+            </div>
+            <p class="nota scura">Si compilano scegliendo la città. Puoi correggerle a mano per un paese che non trovi nell'elenco.</p>
+          </details>
+          <p class="errore" id="p-errore" role="alert"></p>
+          <div class="azioni">
+            <button type="submit" class="bottone">Ricama il mio cielo</button>
+            <button type="button" class="bottone secondario" id="p-cancella" hidden>Cancella i miei dati</button>
+          </div>
+          <p class="salvato" id="p-salvato" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="fregio scozzese" aria-hidden="true"></div>
+  <div class="band scuro">
+    <div class="due">
+      <div>
+        <h2 class="titolo">Come lavora</h2>
+        <p>Le posizioni dei pianeti sono calcolate nel tuo browser con un'effemeride astronomica di precisione (zodiaco tropicale, eclittica vera della data). Le case seguono il sistema Placidus, con Porfirio oltre i circoli polari. Il fuso orario storico, ora legale compresa, viene dal tuo dispositivo.</p>
+        <p>Tutto è gratuito, senza account esterni né pubblicità. I testi sono scritti per quest'app: sintetici e quotidiani nella pagina di oggi, tecnici e stratificati nel tema natale.</p>
+      </div>
+      <div>
+        <h2 class="titolo">Dove restano i tuoi dati</h2>
+        <p>Nel tuo spazio privato di quest'app e in questo browser. Nessun altro visitatore li vede.</p>
+        <p class="nota">L'astrologia è uno specchio simbolico, non una previsione: usala come una lente per pensare, non come un oracolo che decide al posto tuo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="piede">
+  <div class="cancelli" id="piede-cancelli" aria-hidden="true"></div>
+  <div class="nastro"><p>Tiresia</p></div>
+  <div class="piede-arte" id="piede-arte" aria-hidden="true"></div>
+  <p>Effemeridi calcolate in locale · case Placidus · zodiaco tropicale</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
+<script src="js/motore.js"></script>
+<script src="js/testi.js"></script>
+<script src="js/ricamo.js"></script>
+<script src="js/piastrelle.js"></script>
+<script src="js/app.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

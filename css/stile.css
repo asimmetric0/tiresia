@@ -1,0 +1,462 @@
+/* Tiresia — stile */
+:root{
+  color-scheme:dark;
+  --oro:#e19d1a;--oliva:#988f46;--lilla:#b28ed8;--sangue:#69130e;--terra:#2a1b09;--crema:#fdf0c0;--rosso:#a3271b;
+  --crema2:#f6e3a8;--terra2:#3a2810;
+  --f-testo:'EB Garamond',Garamond,'Times New Roman',serif;
+  --f-titolo:'IM Fell English','EB Garamond',Georgia,serif;
+  --f-script:'Pinyon Script','Snell Roundhand',cursive;
+  --f-ins:'Uncial Antiqua','IM Fell English SC',Georgia,serif;
+  --f-timbro:'Special Elite','Courier New',monospace;
+  --bordo:max(5vw,16px);
+}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--terra) var(--trama-punti);color:var(--crema);font:17px/1.6 var(--f-testo);overflow-x:clip}
+img,svg{max-width:100%}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+button,input,select,textarea{font:inherit}
+:focus-visible{outline:3px solid var(--oro);outline-offset:3px;border-radius:4px}
+[hidden]{display:none!important}
+.scroll{overflow-x:auto}
+p{margin:0 0 .9em}
+
+/* ---------- testata ---------- */
+.testata{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:16px;justify-content:space-between;
+  padding:8px var(--bordo);padding-top:max(8px,env(safe-area-inset-top,0px));
+  background:var(--terra);border-bottom:3px double var(--oro);box-shadow:0 6px 0 -3px var(--sangue)}
+.marchio{text-decoration:none;font-family:var(--f-script);font-size:36px;line-height:1;color:var(--oro);white-space:nowrap;padding:4px 0}
+.marchio .m2{color:var(--lilla)}
+.schede{display:flex;gap:4px}
+.schede a{display:flex;align-items:center;gap:7px;min-height:44px;padding:6px 12px;border-radius:22px;text-decoration:none;font-family:var(--f-ins);font-size:16px;color:var(--crema);border:1px solid transparent}
+.schede a .gl{width:20px;height:20px;color:var(--oro)}
+.schede a:hover{border-color:rgba(225,157,26,.5)}
+.schede a[aria-current=page]{background:var(--sangue);border-color:var(--oro);box-shadow:inset 0 0 0 3px var(--terra)}
+.gl{width:1.15em;height:1.15em;vertical-align:-.18em;flex:none}
+@media (max-width:760px){
+  .testata{justify-content:center}
+  .schede{position:fixed;left:0;right:0;bottom:0;z-index:30;justify-content:space-around;gap:0;background:var(--terra);
+    border-top:3px double var(--oro);padding:4px 6px max(6px,env(safe-area-inset-bottom,0px))}
+  .schede a{flex-direction:column;gap:2px;font-size:12.5px;padding:6px 4px;border-radius:12px;flex:1;justify-content:center}
+  .schede a .gl{width:22px;height:22px}
+  body{padding-bottom:78px}
+  .marchio{font-size:32px}
+}
+.avviso-esempio{margin:0;padding:10px var(--bordo);background:var(--lilla);color:var(--terra);font-size:16px;border-bottom:2px solid var(--terra)}
+.avviso-esempio a{font-weight:600}
+
+/* ---------- fasce ---------- */
+.band{padding:clamp(30px,5vw,72px) var(--bordo);padding-left:max(var(--bordo),env(safe-area-inset-left,0px));padding-right:max(var(--bordo),env(safe-area-inset-right,0px));position:relative}
+.band>*{max-width:1240px;margin-left:auto;margin-right:auto}
+.scuro{background:var(--terra) var(--trama-punti);color:var(--crema)}
+.crema{background:var(--crema) var(--trama-punti-scuri);color:var(--terra);color-scheme:light}
+.crema2{background:var(--crema2);color:var(--terra);color-scheme:light}
+.sangue{background:var(--sangue);color:var(--crema)}
+.lilla{background:var(--lilla);color:var(--terra);color-scheme:light}
+.oliva{background:var(--oliva);color:var(--terra);color-scheme:light}
+.ferro{background-image:var(--fregio-ferro);background-size:120px 120px;background-blend-mode:normal}
+.ferro::before{content:"";position:absolute;inset:0;background:var(--sangue);opacity:.86;pointer-events:none}
+.ferro>*{position:relative}
+.fregio{height:40px;background:var(--sangue) var(--fregio-cerchi) repeat-x center/40px 40px;border-block:3px solid var(--terra)}
+.denti{height:16px;background:var(--terra) var(--fregio-denti) repeat-x 0 0/28px 16px}
+
+.titolo{font-family:var(--f-titolo);font-weight:400;font-style:italic;font-size:clamp(32px,4.4vw,48px);line-height:1.05;margin:0 0 .45em;letter-spacing:-.005em}
+.titolo.grande{font-size:clamp(36px,5vw,52px)}
+.sangue .titolo,.scuro .titolo{color:var(--crema)}
+.crema .titolo,.crema2 .titolo{color:var(--sangue)}
+.lilla .titolo,.oliva .titolo{color:var(--terra)}
+.sotto{max-width:68ch;margin-top:-.2em;margin-bottom:1.6em}
+.chiaro{color:rgba(253,240,192,.86)}
+.script{font-family:var(--f-script);font-weight:400}
+.script.grande{font-size:clamp(44px,6vw,64px);line-height:1;margin:0 0 .1em;color:var(--oro)}
+.nota{font-size:15px;opacity:.85}
+.nota.scura{color:var(--terra)}
+.prosa p{max-width:68ch}
+.due{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(24px,4vw,56px)}
+
+/* ---------- oggi: eroe ---------- */
+.eroe{padding-top:clamp(22px,4vw,56px);padding-bottom:clamp(26px,4vw,56px);overflow:hidden}
+.eroe-griglia{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,64px);align-items:center}
+.arco{margin:0;position:relative;aspect-ratio:56/84;max-height:72vh;justify-self:center;width:100%;max-width:440px}
+.arco svg{width:100%;height:100%;display:block;filter:drop-shadow(0 0 18px rgba(225,157,26,.18))}
+.arco.piccolo{max-width:280px}
+.giorni{display:grid;grid-template-columns:44px auto 44px auto;align-items:center;gap:10px;justify-content:start}
+@media (max-width:520px){.giorni{grid-template-columns:44px minmax(0,1fr) 44px}.giorni .pillola{grid-column:1/-1;justify-self:start}.data{text-align:center}}
+.data{font-family:var(--f-ins);font-size:clamp(18px,2.3vw,24px);margin:0;color:var(--oro)}
+.tondo{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--oro);background:transparent;color:var(--oro);font-size:24px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0 0 3px}
+.tondo:hover{background:var(--sangue)}
+.pillola{min-height:44px;border-radius:22px;border:1.5px solid var(--lilla);background:transparent;color:var(--lilla);padding:0 16px;cursor:pointer;font-family:var(--f-ins);font-size:15px}
+.per{font-family:var(--f-timbro);font-size:15px;color:var(--lilla);margin:.9em 0 .4em}
+.aforisma{font-family:var(--f-titolo);font-style:italic;font-weight:400;font-size:clamp(36px,5.2vw,52px);line-height:1.05;margin:.1em 0 .6em;color:var(--crema);text-wrap:balance}
+.sigilli{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px}
+.sigilli li{display:flex;align-items:center;gap:8px;padding:8px 14px 8px 10px;border:1.5px solid var(--oro);border-radius:999px;font-family:var(--f-timbro);font-size:14px;background:rgba(105,19,14,.55)}
+.sigilli li .gl{color:var(--oro);width:20px;height:20px}
+.sigilli li.r{border-color:var(--lilla)}
+.sigilli li.r .gl{color:var(--lilla)}
+@media (max-width:760px){
+  .eroe-griglia{grid-template-columns:1fr}
+  .arco{max-width:210px;max-height:none}
+  .eroe-testo{text-align:left}
+}
+
+/* ---------- oggi: giorno ---------- */
+.giorno-griglia{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr) minmax(0,.42fr);gap:clamp(20px,3.5vw,48px);align-items:start}
+.giorno-testo .prosa p:first-child::first-letter{font-family:var(--f-ins);float:left;font-size:4.1em;line-height:.8;margin:.06em .1em 0 0;color:var(--sangue);padding:6px 8px;border:2px solid var(--oro);background:var(--crema2)}
+.sino{display:grid;gap:18px}
+.sino h3{font-size:52px;line-height:.9;margin:0 0 .1em;color:var(--sangue)}
+.sino ul{list-style:none;margin:0;padding:0;font-family:var(--f-titolo);font-size:21px;line-height:1.35}
+.sino li{padding:7px 0 7px 30px;border-bottom:1px dashed rgba(105,19,14,.35);position:relative}
+.sino li::before{content:"";position:absolute;left:2px;top:.85em;width:16px;height:16px;background:var(--fregio-croce) 0 0/32px 16px}
+.col-no li::before{background-position:-16px 0}
+.col-si,.col-no{padding:18px 20px;border:2px solid var(--sangue);background:var(--crema2);box-shadow:6px 6px 0 var(--oro)}
+.col-no{border-color:var(--oliva);box-shadow:6px 6px 0 var(--lilla)}
+.fiore-box{margin:0;align-self:stretch;display:flex;align-items:flex-end;justify-content:center}
+.fiore-box svg{width:100%;max-width:210px}
+@media (max-width:980px){.giorno-griglia{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fiore-box{display:none}}
+@media (max-width:640px){.giorno-griglia{grid-template-columns:1fr}}
+
+/* ---------- campioni (tavolozza) ---------- */
+.campioni{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(8px,1.6vw,22px)}
+.campione-col{display:flex;flex-direction:column}
+.campione{display:grid;grid-template-columns:minmax(0,1fr) 34px;height:clamp(250px,34vw,380px);border:2px solid var(--terra);background:var(--c);box-shadow:5px 5px 0 rgba(42,27,9,.25)}
+.vano{position:relative;background:rgba(253,240,192,.7);overflow:hidden}
+.riemp{position:absolute;left:0;right:0;bottom:0;height:var(--h);background:var(--c) var(--trama-punti);border-top:2px solid var(--terra);transition:height .9s cubic-bezier(.2,.7,.2,1)}
+.targa{position:absolute;left:8px;top:8px;display:grid;padding:4px 10px 6px;background:var(--crema);border:2px solid var(--terra);color:var(--terra);line-height:1}
+.targa b{font-family:var(--f-titolo);font-weight:400;font-size:clamp(28px,3.4vw,44px)}
+.targa i{font-family:var(--f-script);font-style:normal;font-size:clamp(20px,2vw,26px);color:var(--sangue)}
+.etich{writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--f-timbro);font-size:15px;color:var(--crema);white-space:nowrap;display:flex;align-items:center;justify-content:flex-start;padding:12px 0;border-right:2px solid var(--terra)}
+.chiaro-c .etich{color:var(--terra)}
+.campione-sotto{font-size:15px;line-height:1.4;margin-top:10px}
+@media (max-width:640px){
+  .campioni{grid-template-columns:1fr;gap:14px}
+  .campione{grid-template-columns:8.6em minmax(0,1fr);height:64px}
+  .etich{order:-1;writing-mode:horizontal-tb;transform:none;white-space:normal;padding:0 10px;border-right:2px solid var(--terra);font-size:14px;line-height:1.2}
+  .riemp{top:0;right:auto;height:auto;width:var(--h);border-top:0;border-right:2px solid var(--terra)}
+  .targa{top:50%;translate:0 -50%;grid-auto-flow:column;align-items:baseline;gap:8px;padding:2px 10px}
+  .targa b{font-size:26px}.targa i{font-size:20px}
+  .campione-sotto{margin-top:6px}
+}
+
+/* ---------- transiti ---------- */
+.transiti{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:18px}
+.transiti li{background:var(--terra);color:var(--crema);border:2px solid var(--oro);padding:20px 22px 18px;position:relative;box-shadow:inset 0 0 0 5px var(--terra),inset 0 0 0 6px rgba(225,157,26,.45)}
+.tr-glifi{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.tr-glifi .gl{width:34px;height:34px;color:var(--oro)}
+.tr-glifi .gl.asp{width:22px;height:22px;color:var(--lilla)}
+.tr-glifi .gl.asp.t{color:#e0583f}
+.tr-glifi .gl.n{color:var(--crema)}
+.tr-titolo{font-family:var(--f-titolo);font-size:24px;line-height:1.15;margin:0 0 .3em}
+.tr-meta{font-family:var(--f-timbro);font-size:13.5px;color:var(--lilla);margin-bottom:.7em}
+.tr-testo{margin:0 0 .6em}
+.tr-consiglio{margin:0;font-style:italic;color:var(--oro)}
+.vuoto{font-style:italic;opacity:.85}
+
+/* ---------- oracolo ---------- */
+.oracolo-griglia{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px);align-items:start}
+.oracolo-form{display:grid;gap:10px}
+.oracolo-form label{font-family:var(--f-ins)}
+textarea,input[type=text],input[type=date],input[type=time],input[type=number],select{width:100%;font-size:17px;min-height:48px;padding:10px 14px;border:2px solid var(--terra);background:var(--crema);color:var(--terra);border-radius:0;box-shadow:4px 4px 0 var(--sangue)}
+textarea{resize:vertical}
+.risposta{font-family:var(--f-titolo);font-size:21px;line-height:1.45;white-space:pre-wrap;margin:6px 0 0}
+.bottone{justify-self:start;min-height:48px;padding:10px 24px;border:2px solid var(--terra);background:var(--sangue);color:var(--crema);font-family:var(--f-ins);font-size:17px;cursor:pointer;box-shadow:4px 4px 0 var(--oro)}
+.bottone:hover{background:var(--rosso)}
+.bottone:active{translate:2px 2px;box-shadow:2px 2px 0 var(--oro)}
+.bottone.secondario{background:transparent;color:var(--terra);box-shadow:4px 4px 0 var(--lilla)}
+.bottone[disabled]{opacity:.6;cursor:progress}
+@media (max-width:760px){.oracolo-griglia{grid-template-columns:1fr}}
+
+/* ---------- tema ---------- */
+.eroe-tema{overflow:hidden}
+.tema-griglia{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,4vw,56px);align-items:center}
+.ruota-box{margin:0}
+.ruota{width:100%;height:auto;display:block}
+.ruota .rn{font:600 22px var(--f-titolo);fill:var(--sangue);text-anchor:middle;dominant-baseline:central}
+.ruota .ax{font:19px var(--f-ins);fill:var(--crema);text-anchor:middle;dominant-baseline:central}
+.ruota .gd{font:20px var(--f-timbro);fill:var(--terra);text-anchor:middle;dominant-baseline:central}
+.nascita{font-family:var(--f-timbro);font-size:15px;color:var(--lilla);margin-bottom:1.2em}
+.tre{display:grid;gap:14px}
+.chiave{display:grid;grid-template-columns:78px minmax(0,1fr);gap:16px;align-items:center;padding:12px 16px 12px 12px;border:2px solid var(--oro);background:rgba(105,19,14,.5)}
+.chiave .emblema{width:78px;height:78px;display:block}
+.chiave h3{margin:0;font-family:var(--f-ins);font-weight:400;font-size:21px;line-height:1.2}
+.chiave p{margin:.2em 0 0;font-size:16px;line-height:1.4;color:rgba(253,240,192,.88)}
+.chiavi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(18px,3vw,40px)}
+.chiavi article h3{font-family:var(--f-ins);font-weight:400;font-size:24px;margin:0 0 .3em;color:var(--sangue);display:flex;gap:10px;align-items:center}
+.chiavi article h3 .gl{width:30px;height:30px;color:var(--oro)}
+.chiavi article .motto{font-family:var(--f-script);font-size:30px;line-height:1;color:var(--oliva);margin:0 0 .3em}
+@media (max-width:860px){.tema-griglia{grid-template-columns:1fr}.ruota-box{max-width:640px;justify-self:center;width:100%}}
+
+table{border-collapse:collapse;width:100%}
+.tabella-box{border:2px solid var(--oro);background:rgba(105,19,14,.35)}
+.posizioni th,.posizioni td{padding:10px 12px;text-align:left;border-bottom:1px solid rgba(225,157,26,.3);white-space:nowrap}
+.posizioni th{font-family:var(--f-ins);font-weight:400;color:var(--oro);font-size:15px}
+.posizioni td.gr{font-family:var(--f-timbro);font-size:15px}
+.posizioni td .gl{width:22px;height:22px;color:var(--oro);margin-right:8px}
+.posizioni td.sg .gl{color:var(--lilla)}
+.posizioni .dg{font-style:italic;color:var(--lilla)}
+.posizioni tr:last-child td{border-bottom:0}
+
+.equilibri{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:clamp(20px,4vw,56px)}
+.barre{display:grid;gap:10px;margin-bottom:1em}
+.barra{display:grid;grid-template-columns:7em minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-family:var(--f-ins)}
+.barra .pista{height:26px;border:2px solid var(--terra);background:var(--crema)}
+.barra .pieno{height:100%;background:var(--c);background-image:var(--trama-punti)}
+.barra .v{font-family:var(--f-timbro);text-align:right}
+.equilibri h3{font-family:var(--f-ins);font-weight:400;font-size:22px;margin:0 0 .6em}
+
+.pianeti{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px}
+.pianeti details,.aspetti details{border:2px solid var(--sangue);background:var(--crema2);box-shadow:5px 5px 0 var(--oliva)}
+.pianeti summary,.aspetti summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 16px;min-height:56px}
+.pianeti summary::-webkit-details-marker,.aspetti summary::-webkit-details-marker{display:none}
+.pianeti summary .gl,.aspetti summary .gl{width:40px;height:40px;color:var(--sangue)}
+.pianeti summary b,.aspetti summary b{font-family:var(--f-titolo);font-weight:400;font-size:21px;line-height:1.2;display:block}
+.pianeti summary small,.aspetti summary small{font-family:var(--f-timbro);font-size:13.5px;color:var(--oliva);display:block;color:#6b6330}
+.pianeti summary::after,.aspetti summary::after{content:"+";font-family:var(--f-titolo);font-size:28px;color:var(--sangue);line-height:1}
+.pianeti details[open] summary::after,.aspetti details[open] summary::after{content:"−"}
+.dettaglio{padding:0 18px 16px}
+.dettaglio p{margin:0 0 .7em}
+.tecnico{list-style:none;padding:10px 0 0;margin:0;border-top:1px dashed rgba(105,19,14,.4);font-size:15.5px}
+.tecnico li{padding:3px 0}
+.tecnico b{font-family:var(--f-ins);font-weight:400;color:var(--sangue)}
+
+.case{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.casa{background:var(--terra);border:2px solid var(--oro);padding:16px 18px;position:relative}
+.casa .num{font-family:var(--f-ins);font-size:40px;line-height:1;color:var(--oro);float:right;margin:-2px 0 4px 10px}
+.casa h3{font-family:var(--f-titolo);font-style:italic;font-weight:400;font-size:23px;margin:0 0 .1em}
+.casa .cusp{font-family:var(--f-timbro);font-size:13.5px;color:var(--lilla);margin:0 0 .6em}
+.casa p{font-size:16px;line-height:1.5;margin:0 0 .6em}
+.casa .ospiti{display:flex;gap:6px;flex-wrap:wrap}
+.casa .ospiti .gl{width:26px;height:26px;color:var(--crema);padding:3px;border:1px solid var(--oro);border-radius:50%}
+
+.aspetti-griglia{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start;margin-bottom:28px}
+.aspettario{width:auto;border:2px solid var(--sangue);background:var(--crema2)}
+.aspettario td,.aspettario th{width:34px;height:34px;min-width:34px;padding:0;text-align:center;border:1px solid rgba(105,19,14,.3)}
+.aspettario th .gl{width:22px;height:22px;color:var(--sangue)}
+.aspettario td .gl{width:20px;height:20px}
+.aspettario td.vuota{border:0;background:var(--crema)}
+.legenda-asp{display:grid;gap:8px;font-size:16px}
+.legenda-asp div{display:flex;gap:10px;align-items:center}
+.legenda-asp .gl{width:24px;height:24px}
+.aspetti{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:14px}
+@media (max-width:860px){.aspetti-griglia{grid-template-columns:1fr}}
+
+/* ---------- affinità ---------- */
+.aff-griglia{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.aff-coppia{display:grid;grid-template-columns:minmax(0,1fr) minmax(90px,200px) minmax(0,1fr);align-items:center;text-align:center;gap:6px}
+.aff-coppia .script.grande{color:var(--sangue);font-size:clamp(34px,4.4vw,56px);overflow-wrap:break-word;hyphens:none;line-height:1.05}
+.rosa-box{margin:0}
+.rosa-box svg{width:100%}
+.percento{font-family:var(--f-titolo);font-size:clamp(72px,11vw,132px);line-height:.9;margin:0;color:var(--sangue)}
+.percento small{font-size:.4em}
+.aff-sintesi{font-family:var(--f-titolo);font-style:italic;font-size:22px;line-height:1.3;max-width:34ch}
+.persone{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.persona{display:inline-flex;align-items:center;gap:4px;border:2px solid var(--terra);border-radius:999px;background:var(--crema);color:var(--terra);font-family:var(--f-ins);font-size:15px}
+.persona button{min-height:44px;border:0;background:none;color:inherit;font:inherit;cursor:pointer;padding:0 6px 0 14px}
+.persona button.x{padding:0 12px 0 4px;font-size:20px;color:var(--sangue)}
+.persona[aria-current=true]{background:var(--sangue);color:var(--crema)}
+.persona[aria-current=true] button.x{color:var(--oro)}
+.confronto th,.confronto td{padding:12px 14px;text-align:left;border-bottom:1px solid rgba(225,157,26,.3)}
+.confronto th{font-family:var(--f-ins);font-weight:400;color:var(--oro)}
+.confronto td .gl{width:22px;height:22px;color:var(--lilla);margin-right:6px}
+.aff-form-griglia{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px)}
+@media (max-width:860px){.aff-griglia,.aff-form-griglia{grid-template-columns:1fr}}
+
+/* ---------- moduli ---------- */
+.modulo{display:grid;gap:14px;max-width:640px}
+.campo{display:grid;gap:6px;position:relative}
+.campo label,.spunta{font-family:var(--f-ins);font-size:16px}
+.riga2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
+.riga3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:14px;margin-top:12px}
+.spunta{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
+.spunta input{width:22px;height:22px;accent-color:var(--sangue)}
+.elenco{position:absolute;left:0;right:0;top:100%;z-index:15;list-style:none;margin:6px 0 0;padding:4px;background:var(--crema);border:2px solid var(--terra);box-shadow:6px 6px 0 var(--sangue);max-height:300px;overflow:auto}
+.elenco li{padding:10px 12px;cursor:pointer;min-height:44px;color:var(--terra)}
+.elenco li small{font-family:var(--f-timbro);color:#6b6330;margin-left:6px}
+.elenco li[aria-selected=true],.elenco li:hover{background:var(--lilla)}
+.avanzate summary{cursor:pointer;font-family:var(--f-ins);min-height:44px;display:flex;align-items:center}
+.errore{color:var(--rosso);font-weight:600;margin:0;min-height:0}
+.errore:empty{display:none}
+.azioni{display:flex;gap:16px;flex-wrap:wrap}
+.salvato{font-style:italic;margin:0}
+.salvato:empty{display:none}
+.profilo-griglia{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(20px,4vw,64px);align-items:start}
+.damasco-box{margin:0;background:var(--sangue);border:3px double var(--oro);padding:clamp(14px,2.5vw,28px);box-shadow:8px 8px 0 var(--lilla);position:sticky;top:100px}
+.damasco-box svg{width:100%;display:block}
+@media (max-width:760px){.profilo-griglia{grid-template-columns:1fr}.damasco-box{position:static;max-width:260px}}
+
+/* ---------- cielo ---------- */
+.cielo-griglia{display:grid;grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media (max-width:760px){.cielo-griglia{grid-template-columns:1fr}.cielo-griglia .arco{max-width:200px}}
+.lune{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.lune li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;padding:10px 14px;border:2px solid var(--sangue);background:var(--crema2)}
+.lune .gl{width:36px;height:36px;color:var(--sangue)}
+.lune b{font-family:var(--f-titolo);font-weight:400;font-size:20px;display:block;line-height:1.2}
+.lune small{font-family:var(--f-timbro);font-size:14px}
+.calendario{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.calendario li{display:grid;grid-template-columns:88px 52px minmax(0,1fr);gap:16px;align-items:center;background:var(--terra);border:2px solid var(--oro);padding:12px 16px}
+.calendario .gg{font-family:var(--f-ins);text-align:center;line-height:1.05;color:var(--oro)}
+.calendario .gg b{display:block;font-size:34px;font-weight:400}
+.calendario .gg small{font-size:14px;color:var(--crema)}
+.calendario .gl{width:44px;height:44px;color:var(--lilla)}
+.calendario h3{font-family:var(--f-titolo);font-weight:400;font-size:21px;margin:0;line-height:1.2}
+.calendario p{margin:.2em 0 0;font-size:16px;color:rgba(253,240,192,.88)}
+.calendario .ora{font-family:var(--f-timbro);font-size:13.5px;color:var(--lilla)}
+@media (max-width:520px){.calendario li{grid-template-columns:64px minmax(0,1fr)}.calendario li>.gl{display:none}}
+
+/* ---------- piede ---------- */
+.piede{background:var(--terra);border-top:3px double var(--oro);text-align:center;padding:34px var(--bordo) 40px;color:var(--crema)}
+.piede-arte{display:flex;justify-content:center;gap:clamp(10px,3vw,40px);align-items:flex-end;margin-bottom:12px}
+.piede-arte svg{width:clamp(70px,14vw,140px);height:auto}
+.piede p.script{font-family:var(--f-script);font-size:48px;color:var(--oro);margin:0;line-height:1.2}
+.piede p{font-family:var(--f-timbro);font-size:14px;margin:0}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* =====================================================================
+   MASSIMALISMO — tartan, grana, stelle a raggi, piastrelle, cancelli
+   ===================================================================== */
+.scuro{background:var(--carta-stelle),var(--trama-punti),var(--terra)}
+.crema{background:var(--carta-rombi),var(--crema)}
+.crema2{background:var(--carta-rombi),var(--crema2)}
+.lilla{background:var(--grana),var(--lilla)}
+.oliva{background:var(--grana),var(--carta-rombi),var(--oliva)}
+.sangue.ferro{background-color:var(--sangue)}
+
+/* testata con cimosa scozzese */
+.testata{background:var(--grana-chiara),var(--terra);border-bottom:0;box-shadow:none}
+.testata::after{content:"";position:absolute;left:0;right:0;bottom:-12px;height:12px;background:var(--tartan-sangue);background-size:64px 64px;border-bottom:2px solid var(--oro);pointer-events:none}
+.marchio::before{content:"";display:inline-block;width:.62em;height:.62em;margin-right:.12em;vertical-align:-.02em;background:var(--oro);-webkit-mask:var(--m-stella8) center/contain no-repeat;mask:var(--m-stella8) center/contain no-repeat}
+.avviso-esempio{margin-top:12px;background:var(--grana),var(--lilla)}
+@media (max-width:760px){
+  .schede{background:var(--grana-chiara),var(--terra);border-top:0}
+  .schede::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px;background:var(--tartan-sangue);background-size:64px 64px;border-top:2px solid var(--oro)}
+}
+
+/* titoli fra due gigli */
+.band h2.titolo{display:flex;align-items:center;gap:.28em;flex-wrap:wrap}
+.band h2.titolo::before,.band h2.titolo::after{content:"";flex:none;width:.72em;height:.72em;background:var(--oro);-webkit-mask:var(--m-giglio) center/contain no-repeat;mask:var(--m-giglio) center/contain no-repeat}
+.band h2.titolo::after{display:none}
+.crema h2.titolo::before,.crema2 h2.titolo::before{background:var(--sangue)}
+.lilla h2.titolo::before,.oliva h2.titolo::before{background:var(--terra)}
+
+/* stelle a raggi decorative, con grana */
+.eroe,.eroe-tema,.eroe-cielo,.eroe-aff,.oracolo{overflow:hidden}
+.eroe::before,.eroe::after,.eroe-tema::before,.eroe-cielo::before,.eroe-aff::before,.eroe-aff::after,.oracolo::before{content:"";position:absolute;pointer-events:none;background-image:var(--grana);-webkit-mask:var(--m-stella8) center/contain no-repeat;mask:var(--m-stella8) center/contain no-repeat}
+.eroe::before{width:min(46vw,560px);aspect-ratio:1;right:-14%;bottom:-34%;background-color:rgba(152,143,70,.38)}
+.eroe::after{width:min(18vw,200px);aspect-ratio:1;left:41%;top:-4%;background-color:rgba(178,142,216,.22);-webkit-mask-image:var(--m-stella5);mask-image:var(--m-stella5)}
+.eroe-tema::before{width:min(40vw,480px);aspect-ratio:1;right:-12%;top:-18%;background-color:rgba(105,19,14,.85);-webkit-mask-image:var(--m-stella12);mask-image:var(--m-stella12)}
+.eroe-cielo::before{width:min(34vw,420px);aspect-ratio:1;right:-8%;bottom:-30%;background-color:rgba(152,143,70,.4)}
+.eroe-aff::before{width:min(30vw,360px);aspect-ratio:1;left:-6%;bottom:-30%;background-color:rgba(253,240,192,.45);-webkit-mask-image:var(--m-stella5);mask-image:var(--m-stella5)}
+.eroe-aff::after{width:min(16vw,180px);aspect-ratio:1;right:3%;top:6%;background-color:rgba(105,19,14,.5)}
+.oracolo::before{width:min(30vw,340px);aspect-ratio:1;right:-5%;bottom:-25%;background-color:rgba(225,157,26,.55);-webkit-mask-image:var(--m-stella12);mask-image:var(--m-stella12)}
+.band>*{position:relative}
+
+/* la finestra della Luna dentro un arco di grana */
+.arco{background:var(--grana),var(--sangue);border:3px solid var(--oro);border-radius:999px 999px 26px 26px;padding:clamp(18px,3vw,34px) clamp(14px,2.6vw,28px) clamp(12px,2vw,20px);box-shadow:0 0 0 7px var(--terra),0 0 0 10px var(--lilla),14px 16px 0 10px rgba(0,0,0,.35);aspect-ratio:auto}
+.arco svg{filter:none}
+
+/* sigilli come pillole granulose */
+.sigilli li{border:0;background:var(--grana),var(--lilla);color:var(--terra);padding:10px 18px 10px 12px}
+.sigilli li .gl{color:var(--sangue)}
+.sigilli li:nth-child(2){background:var(--grana),var(--oro)}
+.sigilli li.r{background:var(--grana),var(--sangue);color:var(--crema)}
+.sigilli li.r .gl{color:var(--oro)}
+
+/* parete di piastrelle */
+.parete{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;padding:5px;background:var(--terra);grid-auto-flow:row dense}
+.pz{position:relative;aspect-ratio:1;overflow:hidden}
+.pz.grande{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+.pz svg{display:block;width:100%;height:100%}
+.pz::after{content:"";position:absolute;inset:0;background:var(--grana);pointer-events:none}
+@media (max-width:980px){.parete{grid-template-columns:repeat(8,minmax(0,1fr))}}
+@media (max-width:600px){.parete{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;padding:4px}}
+
+/* fregi medievali */
+.fregio.vite{height:34px;background:var(--fregio-vite) repeat-x center/64px 34px;border-block:3px solid var(--oro)}
+.fregio.cuori{height:44px;background:var(--fregio-cuori) repeat-x center/52px 44px;border-block:3px solid var(--terra)}
+.fregio.scozzese{height:26px;background:var(--tartan-terra);background-size:64px 64px;border-block:3px solid var(--oro)}
+.denti{border-top:3px solid var(--terra)}
+
+/* Sì e No in cornice scozzese */
+.col-si,.col-no{border:14px solid transparent;border-radius:6px;padding:16px 18px;box-shadow:7px 7px 0 var(--terra)}
+.col-si{background:var(--carta-rombi) padding-box,linear-gradient(var(--crema2),var(--crema2)) padding-box,var(--tartan-sangue) border-box}
+.col-no{background:var(--carta-rombi) padding-box,linear-gradient(var(--crema2),var(--crema2)) padding-box,var(--tartan-oliva) border-box}
+.col-si,.col-no{position:relative}
+.col-si::after,.col-no::after{content:"";position:absolute;width:64px;height:64px;right:-30px;top:-34px;background:var(--grana),var(--oro);-webkit-mask:var(--m-stella8) center/contain no-repeat;mask:var(--m-stella8) center/contain no-repeat;transform:rotate(12deg)}
+.col-no::after{background:var(--grana),var(--lilla);-webkit-mask-image:var(--m-stella5);mask-image:var(--m-stella5)}
+
+/* campioni granulosi */
+.campione{background:var(--grana),var(--c);box-shadow:6px 6px 0 var(--terra)}
+.riemp{background:var(--grana),var(--trama-punti),var(--c)}
+.vano{background:var(--carta-rombi),rgba(253,240,192,.72)}
+.tavolozza .campioni{padding:14px;background:var(--tartan-oro);background-size:64px 64px;border:3px solid var(--terra)}
+.tavolozza .campione-sotto{background:var(--crema);color:var(--terra);padding:6px 9px;border:2px solid var(--terra);margin-top:8px;box-shadow:3px 3px 0 var(--terra)}
+
+/* carte dei transiti: testata scozzese, bottoni, stella in angolo */
+.transiti li{padding:0 0 18px;box-shadow:inset 0 0 0 5px var(--terra),inset 0 0 0 6px rgba(225,157,26,.45),8px 8px 0 rgba(0,0,0,.35)}
+.transiti li>*:not(.tr-glifi){margin-left:22px;margin-right:22px}
+.tr-glifi{background:var(--tartan-sangue);background-size:64px 64px;padding:12px 22px;margin:0 0 14px;border-bottom:3px solid var(--oro);gap:10px}
+.tr-glifi .gl{width:44px;height:44px;padding:7px;border-radius:50%;background:var(--grana),var(--crema);color:var(--terra);border:2px solid var(--oro)}
+.tr-glifi .gl.n{background:var(--grana),var(--oro);color:var(--terra)}
+.tr-glifi .gl.asp{width:30px;height:30px;padding:5px;background:var(--grana),var(--lilla);color:var(--terra)}
+.tr-glifi .gl.asp.t{background:var(--grana),var(--rosso);color:var(--crema)}
+.transiti li::after{content:"";position:absolute;right:14px;top:12px;width:46px;height:46px;background:var(--grana),var(--oro);-webkit-mask:var(--m-stella12) center/contain no-repeat;mask:var(--m-stella12) center/contain no-repeat}
+.transiti li:nth-child(3n+2)::after{background-color:var(--lilla);-webkit-mask-image:var(--m-stella5);mask-image:var(--m-stella5)}
+.transiti li:nth-child(3n)::after{background-color:var(--crema);-webkit-mask-image:var(--m-stella8);mask-image:var(--m-stella8)}
+
+/* tema: zodiaco a piastrelle */
+.zodiaco-band{padding-top:clamp(22px,3vw,40px);padding-bottom:clamp(22px,3vw,40px);background:var(--tartan-terra);background-size:64px 64px}
+.zodiaco{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;padding:6px;background:var(--terra);border:3px solid var(--oro)}
+.zt{position:relative;display:grid;background:var(--zf);color:var(--zc);overflow:hidden}
+.zt svg{width:100%;aspect-ratio:1;display:block}
+.zt::after{content:"";position:absolute;inset:0;background:var(--grana);pointer-events:none}
+.zn{font-family:var(--f-ins);font-size:clamp(12px,1.15vw,15px);text-align:center;padding:2px 2px 6px;line-height:1.1}
+.zk{position:absolute;left:0;right:0;top:0;font-family:var(--f-timbro);font-size:12.5px;text-align:center;background:var(--terra);color:var(--oro);padding:2px}
+.zo{display:flex;justify-content:center;flex-wrap:wrap;gap:2px;padding:0 4px 8px}
+.zo .gl{width:18px;height:18px}
+.chiave-z{box-shadow:inset 0 0 0 3px var(--terra),inset 0 0 0 5px var(--crema)}
+@media (max-width:860px){.zodiaco{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media (max-width:420px){.zodiaco{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+.ruota-box{position:relative}
+.chiave{border:10px solid transparent;background:linear-gradient(rgba(42,27,9,.86),rgba(42,27,9,.86)) padding-box,var(--tartan-sangue) border-box;padding:12px 14px}
+.posizioni thead th{background:var(--grana),var(--sangue)}
+.tabella-box{border:10px solid transparent;background:linear-gradient(rgba(60,24,12,.92),rgba(60,24,12,.92)) padding-box,var(--tartan-terra) border-box;background-size:auto,64px 64px}
+.pianeti details,.aspetti details{border:8px solid transparent;background:var(--carta-rombi) padding-box,linear-gradient(var(--crema2),var(--crema2)) padding-box,var(--tartan-oliva) border-box;box-shadow:6px 6px 0 var(--terra)}
+.pianeti summary .gl,.aspetti summary .gl{width:44px;height:44px;padding:7px;border-radius:50%;background:var(--grana),var(--sangue);color:var(--oro)}
+.casa{border:10px solid transparent;background:var(--carta-stelle) padding-box,linear-gradient(var(--terra),var(--terra)) padding-box,var(--tartan-oro) border-box;box-shadow:7px 7px 0 rgba(0,0,0,.35)}
+.casa .num{color:var(--oro);text-shadow:3px 3px 0 var(--sangue)}
+.barra .pista{border-radius:999px;overflow:hidden;background:var(--carta-rombi),var(--crema)}
+.barra .pieno{background:var(--grana),var(--c)}
+.chiavi article{padding:20px 22px;border:12px solid transparent;background:var(--carta-rombi) padding-box,linear-gradient(var(--crema),var(--crema)) padding-box,var(--tartan-lilla) border-box;box-shadow:7px 7px 0 var(--sangue)}
+.aspettario{border:8px solid transparent;background:linear-gradient(var(--crema2),var(--crema2)) padding-box,var(--tartan-sangue) border-box}
+
+/* affinità, cielo, profilo */
+.rosa-box{background:var(--grana),var(--crema);border-radius:50%;padding:14%;border:3px solid var(--sangue);box-shadow:0 0 0 6px var(--lilla),0 0 0 9px var(--sangue)}
+.persona{background:var(--grana),var(--crema)}
+.persona[aria-current=true]{background:var(--grana),var(--sangue)}
+.lune li{border:8px solid transparent;background:linear-gradient(var(--crema2),var(--crema2)) padding-box,var(--tartan-lilla) border-box}
+.calendario li{border:3px solid var(--oro);background:var(--carta-stelle),var(--terra);box-shadow:7px 7px 0 rgba(0,0,0,.35)}
+.calendario .gg{background:var(--grana),var(--sangue);border:2px solid var(--oro);border-radius:999px;padding:12px 0 10px}
+.calendario li:nth-child(even) .gg{background:var(--grana),var(--oliva)}
+.calendario li:nth-child(even) .gg b{color:var(--terra)}
+.calendario li:nth-child(even) .gg small{color:var(--terra)}
+.calendario li>.gl{padding:8px;border-radius:50%;background:var(--grana),var(--lilla);color:var(--terra);width:52px;height:52px}
+.damasco-box{border:16px solid transparent;background:var(--grana) padding-box,linear-gradient(var(--sangue),var(--sangue)) padding-box,var(--tartan-oro) border-box;padding:clamp(12px,2vw,22px)}
+.cancello-box{margin:0;display:block;border:3px solid var(--terra);box-shadow:8px 8px 0 var(--sangue)}
+.cancello-box svg{display:block;width:100%;height:auto}
+textarea,input[type=text],input[type=date],input[type=time],input[type=number],select{border-radius:10px}
+.bottone{border-radius:999px;background:var(--grana),var(--sangue)}
+.bottone:hover{background:var(--grana),var(--rosso)}
+.bottone.secondario{background:var(--grana),var(--crema)}
+
+/* piede: quattro cancelli e lettering */
+.piede{padding:0 0 40px;background:var(--carta-stelle),var(--terra)}
+.cancelli{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-bottom:3px solid var(--oro)}
+.cancelli>div{position:relative}
+.cancelli>div::after{content:"";position:absolute;inset:0;background:var(--grana);pointer-events:none}
+.cancelli svg{display:block;width:100%;height:auto}
+@media (max-width:700px){.cancelli{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.nastro{margin:28px auto 18px;max-width:min(920px,calc(100% - 32px));background:var(--grana),var(--terra);border-block:4px double var(--crema);padding:14px 10px 10px;box-shadow:0 0 0 6px var(--terra),0 0 0 8px var(--oro)}
+.nastro p{font-family:var(--f-ins)!important;font-size:clamp(30px,6vw,64px)!important;line-height:1;color:var(--crema);margin:0;letter-spacing:.04em}
+.piede-arte{margin-top:6px}
